@@ -36,6 +36,10 @@ unity-catalog = [
 requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
+[tool.hatch.build.targets.wheel]
+# Development documents for the Unity Catalog IO manager (test plan, backlog) are not shipped.
+exclude = ["dagster_delta/unity_catalog/*.md"]
+
 [dependency-groups]
 dev = [
     "polars>=1.37.0,<3",

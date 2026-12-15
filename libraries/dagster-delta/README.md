@@ -416,29 +416,6 @@ says where the data was written, so the run can simply be retried.
 
 ### Migrating from `dagster-unity-catalog-polars`
 
-```python
-# before
-DatabricksUnityCatalogInputManager(token_generator, server_hostname, endpoint)
-DebugDatabricksUnityCatalogInputManager(token_generator, server_hostname, endpoint, limit=1000)
-
-# after
-UnityCatalogPolarsIOManager(
-    catalog="my_catalog",  # used when the upstream metadata has no `catalog`
-    databricks=DatabricksConfig(workspace_url=server_hostname, warehouse_id=endpoint),
-    token_generator=token_generator,
-    # debug_limit=1000,
-)
-```
-
-Upstream `catalog` / `schema` / `table` / `partition_expr` / `columns` / `predicate` metadata keep working.
-Differences:
-
-- Reads of external tables under `root_uri` go directly to storage (set `read_mode="warehouse"` to keep using the
-  warehouse); without `root_uri` all reads use the warehouse, as before.
-- Missing `catalog` / `schema` metadata fall back to the IO manager `catalog` and the `schema` config / asset key
-  prefix instead of raising.
-- Partition filters are typed by the column type (`DATE '...'`, `TIMESTAMP '...'`, integers); set
-  `string_partition_fallback=True` to fall back to the old string comparison when that is not possible.
-- Quotes in string literals are escaped with a backslash (`'o\'neil'`) instead of doubled (`'o''neil'`).
-- The partition filter comes first and the `predicate` second: `<partition filter> AND (<predicate>)`.
-- Outputs are supported (external tables) when `root_uri` / `storage_options` are configured.
+See the [migration guide](dagster_delta/unity_catalog/MIGRATION.md): a step-by-step swap of
+`DatabricksUnityCatalogInputManager` / `DebugDatabricksUnityCatalogInputManager` / `read_uc_table`, parameter and
+metadata mapping, behaviour differences, troubleshooting and a checklist.
