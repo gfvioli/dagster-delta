@@ -26,6 +26,11 @@ keywords = [
 
 [project.optional-dependencies]
 polars = ["polars>=1.31,<3"]
+unity-catalog = [
+    "databricks-sdk>=0.68.0",
+    "databricks-sql-connector[pyarrow]>=4.0.0",
+    "pyarrow>=21",
+]
 
 [build-system]
 requires = ["hatchling>=1.27"]
@@ -36,6 +41,8 @@ dev = [
     "polars>=1.37.0,<3",
     "deltalake>=1.2.1,<2",
     "pyarrow>=21,<=27",
+    "databricks-sdk>=0.68.0",
+    "databricks-sql-connector[pyarrow]>=4.0.0",
     "pyright>=1.1.393,<2",
     "pytest>=8.3.4",
     "ruff>=0.9.5",
