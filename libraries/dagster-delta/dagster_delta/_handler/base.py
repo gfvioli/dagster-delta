@@ -324,7 +324,7 @@ class DeltalakeBaseArrowTypeHandler(DbTypeHandler[T], Generic[T]):  # noqa: UP04
         definition_metadata = (
             context.definition_metadata if context.definition_metadata is not None else {}
         )
-        predicate_expr = definition_metadata.get("predicate")
+        predicate_expr = definition_metadata.get("predicate", connection.predicate)
         version = definition_metadata.get("table_version")
 
         table = DeltaTable(
@@ -358,6 +358,8 @@ class DeltalakeBaseArrowTypeHandler(DbTypeHandler[T], Generic[T]):  # noqa: UP04
         query = f"SELECT {col_select} FROM tbl"
         if predicate is not None:
             query = f"{query} WHERE {predicate}"
+        if connection.limit is not None:
+            query = f"{query} LIMIT {int(connection.limit)}"
 
         logger.info(
             "using query: %s",

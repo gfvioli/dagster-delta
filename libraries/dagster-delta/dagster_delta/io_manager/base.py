@@ -43,6 +43,8 @@ class TableConnection:  # noqa: D101
     table_uri: str
     storage_options: dict[str, str]
     table_config: dict[str, str] | None
+    limit: int | None = None  # optional row limit for reads (debugging)
+    predicate: str | None = None  # default read predicate when the input metadata sets none
 
 
 class _StorageOptionsConfig(TypedDict, total=False):
