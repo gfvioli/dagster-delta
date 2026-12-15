@@ -149,6 +149,18 @@ def _time_window_partition_dnf(
         return (table_partition.partition_expr, "=", start_dt)
 
 
+def primitive_column_types(schema: Schema) -> dict[str, str]:
+    """Map top-level primitive columns to their Delta type name (e.g. ``timestamp_ntz``).
+
+    Used to render dialect-specific predicate literals from DNF filters.
+    """
+    return {
+        field.name: field.type.type
+        for field in schema.fields
+        if isinstance(field.type, PrimitiveType)
+    }
+
+
 def _field_from_schema(field_name: str, schema: Schema) -> DeltaField | None:
     for field in schema.fields:
         if field.name == field_name:
